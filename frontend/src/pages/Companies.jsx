@@ -140,6 +140,9 @@ function Companies() {
       },
       location: data.location,
       validThrough: data.validThrough,
+      eligibilityCriteria: {
+        cgpaCutoff: data.cgpaCutoff ? Number(data.cgpaCutoff) : 0
+      },
       description: data.description
     };
 
@@ -167,6 +170,9 @@ function Companies() {
       },
       location: data.location,
       validThrough: data.validThrough,
+      eligibilityCriteria: {
+        cgpaCutoff: data.cgpaCutoff ? Number(data.cgpaCutoff) : 0
+      },
       description: data.description
     };
 
@@ -197,7 +203,7 @@ function Companies() {
         {/* Header Section */}
         <header className="mb-6 flex items-center justify-between">
           <div className="flex items-center gap-3 text-slate-800">
-            <span className="text-3xl text-blue-600">💼</span>
+            <span className="text-3xl text-teal-600">💼</span>
             <h1 className="text-3xl font-medium tracking-tight">Jobs</h1>
           </div>
           {user?.role === "admin" && (
@@ -206,7 +212,7 @@ function Companies() {
                 setEditingJob(null);
                 setIsModalOpen(true);
               }}
-              className="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white transition-colors hover:bg-blue-700"
+              className="rounded-lg bg-teal-600 px-4 py-2 font-medium text-white transition-colors hover:bg-teal-700"
             >
               Add Job
             </button>
@@ -222,19 +228,19 @@ function Companies() {
             <div className="mb-6 border-b border-slate-200">
               <nav className="flex items-center gap-8 text-sm font-medium">
                 <button
-                  className={`py-3 ${activeTab === "Opportunities" ? "border-b-2 border-blue-600 text-blue-600 font-bold" : "text-slate-500 hover:text-slate-700"}`}
+                  className={`py-3 ${activeTab === "Opportunities" ? "border-b-2 border-teal-600 text-teal-600 font-bold" : "text-slate-500 hover:text-slate-700"}`}
                   onClick={() => setActiveTab("Opportunities")}
                 >
                   Opportunities
                 </button>
                 <button
-                  className={`py-3 ${activeTab === "Applications" ? "border-b-2 border-blue-600 text-blue-600 font-bold" : "text-slate-500 hover:text-slate-700"}`}
+                  className={`py-3 ${activeTab === "Applications" ? "border-b-2 border-teal-600 text-teal-600 font-bold" : "text-slate-500 hover:text-slate-700"}`}
                   onClick={() => setActiveTab("Applications")}
                 >
                   Applications
                 </button>
                 <button
-                  className={`py-3 ${activeTab === "Offers" ? "border-b-2 border-blue-600 text-blue-600 font-bold" : "text-slate-500 hover:text-slate-700"}`}
+                  className={`py-3 ${activeTab === "Offers" ? "border-b-2 border-teal-600 text-teal-600 font-bold" : "text-slate-500 hover:text-slate-700"}`}
                   onClick={() => setActiveTab("Offers")}
                 >
                   Offers
@@ -277,7 +283,7 @@ function Companies() {
                   <label className="flex cursor-pointer items-center gap-2">
                     <input
                       checked={showEligible}
-                      className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                      className="h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500"
                       onChange={(e) => setShowEligible(e.target.checked)}
                       type="checkbox"
                     />
@@ -286,7 +292,7 @@ function Companies() {
                   <label className="flex cursor-pointer items-center gap-2">
                     <input
                       checked={showNonEligible}
-                      className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                      className="h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500"
                       onChange={(e) => setShowNonEligible(e.target.checked)}
                       type="checkbox"
                     />

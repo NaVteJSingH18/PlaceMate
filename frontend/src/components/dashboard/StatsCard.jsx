@@ -1,6 +1,6 @@
 function StatsCard({ icon: Icon, label, tone = "blue", value, isHighlighted = false }) {
   const tones = {
-    blue: "bg-blue-50 text-blue-600",
+    blue: "bg-teal-50 text-teal-600",
     green: "bg-emerald-50 text-emerald-600",
     orange: "bg-orange-50 text-orange-600",
     slate: "bg-slate-100 text-slate-600",
@@ -10,7 +10,7 @@ function StatsCard({ icon: Icon, label, tone = "blue", value, isHighlighted = fa
     <section 
       className={`flex flex-col items-center justify-center rounded-3xl bg-white p-6 text-center transition-all duration-200 ${
         isHighlighted 
-          ? "border-2 border-[#1c2c5c] shadow-[0_8px_30px_rgba(28,44,92,0.12)] scale-[1.02] z-10 relative" 
+          ? "border-2 border-[#0f172a] shadow-[0_8px_30px_rgba(28,44,92,0.12)] scale-[1.02] z-10 relative" 
           : "border border-transparent shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)]"
       }`}
     >

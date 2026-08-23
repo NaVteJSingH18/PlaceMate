@@ -52,7 +52,7 @@ function Applications() {
       render: (application) =>
         application.student?.resume?.url ? (
           <a
-            className="font-semibold text-blue-600 hover:underline"
+            className="font-semibold text-teal-600 hover:underline"
             href={application.student.resume.url}
             rel="noreferrer"
             target="_blank"
@@ -91,7 +91,7 @@ function Applications() {
         <section className="flex flex-col justify-between gap-4 xl:flex-row xl:items-end">
           <div>
             <div className="flex items-center gap-3 text-slate-800">
-              <span className="text-3xl text-blue-600">📝</span>
+              <span className="text-3xl text-teal-600">📝</span>
               <h1 className="text-3xl font-medium tracking-tight">Applications</h1>
             </div>
             <p className="mt-2 text-sm text-slate-500">
@@ -109,7 +109,7 @@ function Applications() {
             />
 
             <select
-              className="h-11 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="h-11 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500"
               onChange={(e) => setStatusFilter(e.target.value)}
               value={statusFilter}
             >
