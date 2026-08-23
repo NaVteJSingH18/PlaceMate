@@ -73,36 +73,36 @@ export default function StudentModal({ isOpen, onClose, onSubmit, initialData = 
               <div className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
-                  <input type="text" name="name" required value={formData.name} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20" />
+                  <input type="text" name="name" required value={formData.name} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-teal-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20" />
                 </div>
                 {!initialData && (
                   <>
                     <div>
                       <label className="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
-                      <input type="email" name="email" required value={formData.email} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20" />
+                      <input type="email" name="email" required value={formData.email} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-teal-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20" />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-slate-700 mb-1">Password</label>
-                      <input type="password" name="password" required value={formData.password} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20" />
+                      <input type="password" name="password" required value={formData.password} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-teal-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20" />
                     </div>
                   </>
                 )}
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1">Branch</label>
-                  <input type="text" name="branch" value={formData.branch} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20" />
+                  <input type="text" name="branch" value={formData.branch} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-teal-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1">CGPA</label>
-                  <input type="number" step="0.01" min="0" max="10" name="cgpa" value={formData.cgpa} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20" />
+                  <input type="number" step="0.01" min="0" max="10" name="cgpa" value={formData.cgpa} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-teal-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1">Skills (comma separated)</label>
-                  <input type="text" name="skills" value={formData.skills} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20" />
+                  <input type="text" name="skills" value={formData.skills} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-teal-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20" />
                 </div>
               </div>
             </div>
             <div className="bg-white px-6 py-6 sm:px-8 sm:flex sm:flex-row-reverse">
-              <button type="submit" className="w-full inline-flex justify-center rounded-full border border-transparent shadow-sm px-6 py-2.5 bg-[#1c2c5c] text-sm font-bold text-white hover:bg-blue-900 sm:ml-3 sm:w-auto transition-colors">
+              <button type="submit" className="w-full inline-flex justify-center rounded-full border border-transparent shadow-sm px-6 py-2.5 bg-[#0f172a] text-sm font-bold text-white hover:bg-teal-900 sm:ml-3 sm:w-auto transition-colors">
                 {initialData ? "Save Changes" : "Add Student"}
               </button>
               <button type="button" onClick={onClose} className="mt-3 w-full inline-flex justify-center rounded-full bg-slate-100 px-6 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-200 sm:mt-0 sm:ml-3 sm:w-auto transition-colors">

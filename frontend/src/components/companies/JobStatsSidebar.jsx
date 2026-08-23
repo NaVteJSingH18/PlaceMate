@@ -14,7 +14,7 @@ function StatsSection({ title, count, stats }) {
     <div className="mb-8">
       <div className="mb-4 flex items-center gap-2">
         <h2 className="text-lg font-bold text-slate-800">{title}</h2>
-        <span className="grid h-6 w-6 place-items-center rounded-full bg-blue-50 text-xs font-bold text-blue-600">
+        <span className="grid h-6 w-6 place-items-center rounded-full bg-teal-50 text-xs font-bold text-teal-600">
           {count}
         </span>
       </div>
@@ -28,11 +28,11 @@ function StatsSection({ title, count, stats }) {
 
       <div className="grid grid-cols-3 gap-3">
         <StatBox
-          bgColor="bg-blue-50/50"
-          borderColor="border-blue-100"
+          bgColor="bg-teal-50/50"
+          borderColor="border-teal-100"
           count={stats.jobs}
           label="Jobs"
-          textColor="text-blue-600"
+          textColor="text-teal-600"
         />
         <StatBox
           bgColor="bg-orange-50/50"

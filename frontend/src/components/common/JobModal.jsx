@@ -10,6 +10,7 @@ export default function JobModal({ isOpen, onClose, onSubmit, initialData = null
     baseSalaryAmount: "",
     location: "Pan India",
     validThrough: "",
+    cgpaCutoff: "",
     description: "",
     logo: null
   });
@@ -24,6 +25,7 @@ export default function JobModal({ isOpen, onClose, onSubmit, initialData = null
         baseSalaryAmount: initialData.baseSalary?.amount || "",
         location: initialData.location || "Pan India",
         validThrough: initialData.validThrough ? new Date(initialData.validThrough).toISOString().split('T')[0] : "",
+        cgpaCutoff: initialData.eligibilityCriteria?.cgpaCutoff || "",
         description: initialData.description || "",
         logo: null
       });
@@ -36,6 +38,7 @@ export default function JobModal({ isOpen, onClose, onSubmit, initialData = null
         baseSalaryAmount: "",
         location: "Pan India",
         validThrough: "",
+        cgpaCutoff: "",
         description: "",
         logo: null
       });
@@ -64,6 +67,7 @@ export default function JobModal({ isOpen, onClose, onSubmit, initialData = null
       baseSalaryAmount: "",
       location: "Pan India",
       validThrough: "",
+      cgpaCutoff: "",
       description: "",
       logo: null
     });
@@ -101,25 +105,25 @@ export default function JobModal({ isOpen, onClose, onSubmit, initialData = null
                   <label htmlFor="title" className="block text-sm font-medium text-slate-700 mb-1">
                     Job Title
                   </label>
-                  <input type="text" name="title" id="title" required value={formData.title} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20" />
+                  <input type="text" name="title" id="title" required value={formData.title} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-teal-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20" />
                 </div>
                 <div>
                   <label htmlFor="companyName" className="block text-sm font-medium text-slate-700 mb-1">
                     Company Name
                   </label>
-                  <input type="text" name="companyName" id="companyName" required value={formData.companyName} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20" />
+                  <input type="text" name="companyName" id="companyName" required value={formData.companyName} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-teal-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20" />
                 </div>
                 <div>
                   <label htmlFor="category" className="block text-sm font-medium text-slate-700 mb-1">
                     Category (e.g. Engineering)
                   </label>
-                  <input type="text" name="category" id="category" required value={formData.category} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20" />
+                  <input type="text" name="category" id="category" required value={formData.category} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-teal-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20" />
                 </div>
                 <div>
                   <label htmlFor="employmentType" className="block text-sm font-medium text-slate-700 mb-1">
                     Employment Type
                   </label>
-                  <select name="employmentType" id="employmentType" required value={formData.employmentType} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20">
+                  <select name="employmentType" id="employmentType" required value={formData.employmentType} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-teal-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20">
                     <option value="FULL_TIME">Full Time</option>
                     <option value="PART_TIME">Part Time</option>
                     <option value="INTERN">Intern</option>
@@ -130,42 +134,49 @@ export default function JobModal({ isOpen, onClose, onSubmit, initialData = null
                   <label htmlFor="baseSalaryAmount" className="block text-sm font-medium text-slate-700 mb-1">
                     Salary / Package
                   </label>
-                  <input type="number" name="baseSalaryAmount" id="baseSalaryAmount" value={formData.baseSalaryAmount} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20" />
+                  <input type="number" name="baseSalaryAmount" id="baseSalaryAmount" value={formData.baseSalaryAmount} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-teal-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20" />
                 </div>
                 <div>
                   <label htmlFor="location" className="block text-sm font-medium text-slate-700 mb-1">
                     Location
                   </label>
-                  <input type="text" name="location" id="location" value={formData.location} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20" />
+                  <input type="text" name="location" id="location" value={formData.location} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-teal-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20" />
                 </div>
                 <div>
                   <label htmlFor="validThrough" className="block text-sm font-medium text-slate-700 mb-1">
                     Application Deadline
                   </label>
-                  <input type="date" name="validThrough" id="validThrough" required value={formData.validThrough} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20" />
+                  <input type="date" name="validThrough" id="validThrough" required value={formData.validThrough} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-teal-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20" />
+                </div>
+                <div>
+                  <label htmlFor="cgpaCutoff" className="block text-sm font-medium text-slate-700 mb-1">
+                    Min CGPA Required
+                  </label>
+                  <input type="number" step="0.01" min="0" max="10" name="cgpaCutoff" id="cgpaCutoff" value={formData.cgpaCutoff} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-teal-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20" placeholder="e.g. 7.5" />
                 </div>
                 <div>
                   <label htmlFor="logo" className="block text-sm font-medium text-slate-700 mb-1">
                     Company Logo
                   </label>
-                  <input type="file" name="logo" id="logo" accept="image/*" onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2 text-sm font-medium transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20" />
+                  <input type="file" name="logo" id="logo" accept="image/*" onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2 text-sm font-medium transition focus:border-teal-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20" />
                 </div>
                 <div className="md:col-span-2">
                   <label htmlFor="description" className="block text-sm font-medium text-slate-700 mb-1">
                     Job Description
                   </label>
-                  <textarea name="description" id="description" required rows="3" value={formData.description} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20" />
+                  <textarea name="description" id="description" required rows="3" value={formData.description} onChange={handleChange} className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm font-medium transition focus:border-teal-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20" />
                 </div>
               </div>
             </div>
             <div className="bg-white px-6 py-6 sm:px-8 sm:flex sm:flex-row-reverse">
               <button
-                className="w-full inline-flex justify-center rounded-full border border-transparent shadow-sm px-6 py-2.5 bg-[#1c2c5c] text-sm font-bold text-white hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:ml-3 sm:w-auto transition-colors"
+                className="w-full inline-flex justify-center rounded-full border border-transparent shadow-sm px-6 py-2.5 bg-[#0f172a] text-sm font-bold text-white hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 sm:ml-3 sm:w-auto transition-colors"
               >
                 {initialData ? "Save Changes" : "Post Job"}
               </button>
               <button
                 type="button"
+                onClick={onClose}
                 className="mt-3 w-full inline-flex justify-center rounded-full bg-slate-100 px-6 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-500 sm:mt-0 sm:ml-3 sm:w-auto transition-colors"
               >
                 Cancel

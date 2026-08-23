@@ -127,7 +127,7 @@ function Students() {
               setEditingStudent(student);
               setIsModalOpen(true);
             }}
-            className="text-slate-400 hover:text-blue-600 transition p-1.5 rounded hover:bg-blue-50"
+            className="text-slate-400 hover:text-teal-600 transition p-1.5 rounded hover:bg-teal-50"
             title="Edit Student"
           >
             <FaEdit size={16} />
@@ -150,7 +150,7 @@ function Students() {
         <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <div className="flex items-center gap-3 text-slate-800">
-              <span className="text-3xl text-blue-600">🎓</span>
+              <span className="text-3xl text-teal-600">🎓</span>
               <h1 className="text-3xl font-medium tracking-tight">Students</h1>
             </div>
             <p className="mt-2 text-sm text-slate-500">
@@ -169,7 +169,7 @@ function Students() {
                 setEditingStudent(null);
                 setIsModalOpen(true);
               }}
-              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700 whitespace-nowrap"
+              className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-teal-700 whitespace-nowrap"
             >
               Add Student
             </button>
