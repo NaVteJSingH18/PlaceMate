@@ -114,7 +114,7 @@ export const deleteJob = asyncHandler(async (req, res) => {
         message: "Job deleted successfully"
     });
 });
-
+ 
 export const uploadJobLogo = asyncHandler(async (req, res) => {
 
     const job = await Job.findById(req.params.id);
