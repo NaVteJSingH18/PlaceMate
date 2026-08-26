@@ -110,7 +110,7 @@ export const deleteJob = asyncHandler(async (req, res) => {
     throw new ApiError(404, "Job not found");
 }
 
-    res.status(200).json({
+    res.status(200).json({ 
         message: "Job deleted successfully"
     });
 });
