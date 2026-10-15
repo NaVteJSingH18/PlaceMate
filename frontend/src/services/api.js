@@ -1,8 +1,15 @@
 import axios from 'axios';
 
+const rawBaseURL = import.meta.env.VITE_API_URL;
+const baseURL = rawBaseURL
+  ? (rawBaseURL.replace(/\/+$/, '').endsWith('/api')
+      ? rawBaseURL.replace(/\/+$/, '')
+      : `${rawBaseURL.replace(/\/+$/, '')}/api`)
+  : '/api';
+
 const api = axios.create({
   // Use the environment variable if available (for production), otherwise fallback to the proxy (for local dev)
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL,
 });
 
 const getTokenFromCookie = () => {
