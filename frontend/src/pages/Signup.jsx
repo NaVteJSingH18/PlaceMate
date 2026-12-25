@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import AuthCardLayout from "../components/common/AuthCardLayout";
 
 export default function Signup() {
   const [formData, setFormData] = useState({
@@ -12,6 +13,7 @@ export default function Signup() {
     cgpa: "",
   });
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const { signup } = useAuth();
   const navigate = useNavigate();
 
@@ -22,140 +24,149 @@ export default function Signup() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
-    const result = await signup(formData);
-    if (result.success) {
-      navigate("/dashboard");
-    } else {
-      setError(result.error);
+    setSubmitting(true);
+    try {
+      const result = await signup(formData);
+      if (result.success) {
+        navigate("/dashboard");
+      } else {
+        setError(result.error);
+      }
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8 bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700">
+    <AuthCardLayout
+      title="Create an account"
+      subtitle="Join PlaceMate as a student or placement coordinator."
+      error={error}
+      footer={
+        <>
+          Already have an account?{" "}
+          <Link
+            to="/login"
+            className="font-semibold text-teal-600 hover:text-teal-700 transition-colors"
+          >
+            Sign in
+          </Link>
+        </>
+      }
+    >
+      <form className="space-y-4" onSubmit={handleSubmit}>
         <div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900 dark:text-white">
-            Create an Account
-          </h2>
+          <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-slate-700">
+            Full Name
+          </label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            required
+            className="block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+            placeholder="Full Name"
+            value={formData.name}
+            onChange={handleChange}
+          />
         </div>
-        {error && (
-          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
-            <span className="block sm:inline">{error}</span>
-          </div>
-        )}
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-          <div className="rounded-md shadow-sm space-y-3">
+
+        <div>
+          <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-slate-700">
+            Email address
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            className="block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+            placeholder="you@university.edu"
+            value={formData.email}
+            onChange={handleChange}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-slate-700">
+            Password
+          </label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            required
+            minLength={6}
+            className="block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+            placeholder="At least 6 characters"
+            value={formData.password}
+            onChange={handleChange}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="role" className="mb-1.5 block text-sm font-medium text-slate-700">
+            Account Type
+          </label>
+          <select
+            id="role"
+            name="role"
+            className="block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+            value={formData.role}
+            onChange={handleChange}
+          >
+            <option value="student">Student</option>
+            <option value="admin">Admin / Placement Coordinator</option>
+          </select>
+        </div>
+
+        {formData.role === "student" && (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="name" className="sr-only">Full Name</label>
+              <label htmlFor="branch" className="mb-1.5 block text-sm font-medium text-slate-700">
+                Branch / Major
+              </label>
               <input
-                id="name"
-                name="name"
+                id="branch"
+                name="branch"
                 type="text"
                 required
-                className="appearance-none relative block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 placeholder-gray-500 text-gray-900 dark:text-white dark:bg-gray-700 rounded-md focus:outline-none focus:ring-teal-500 focus:border-teal-500 sm:text-sm"
-                placeholder="Full Name"
-                value={formData.name}
-                onChange={handleChange}
-              />
-            </div>
-            
-            <div>
-              <label htmlFor="email" className="sr-only">Email address</label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                required
-                className="appearance-none relative block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 placeholder-gray-500 text-gray-900 dark:text-white dark:bg-gray-700 rounded-md focus:outline-none focus:ring-teal-500 focus:border-teal-500 sm:text-sm"
-                placeholder="Email address"
-                value={formData.email}
+                className="block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+                placeholder="e.g., CSE"
+                value={formData.branch}
                 onChange={handleChange}
               />
             </div>
 
             <div>
-              <label htmlFor="password" className="sr-only">Password</label>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                required
-                className="appearance-none relative block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 placeholder-gray-500 text-gray-900 dark:text-white dark:bg-gray-700 rounded-md focus:outline-none focus:ring-teal-500 focus:border-teal-500 sm:text-sm"
-                placeholder="Password"
-                value={formData.password}
-                onChange={handleChange}
-              />
-            </div>
-
-            <div>
-              <label htmlFor="role" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Account Type
+              <label htmlFor="cgpa" className="mb-1.5 block text-sm font-medium text-slate-700">
+                CGPA
               </label>
-              <select
-                id="role"
-                name="role"
-                className="appearance-none relative block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-md focus:outline-none focus:ring-teal-500 focus:border-teal-500 sm:text-sm"
-                value={formData.role}
+              <input
+                id="cgpa"
+                name="cgpa"
+                type="number"
+                step="0.01"
+                min="0"
+                max="10"
+                required
+                className="block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+                placeholder="e.g., 8.5"
+                value={formData.cgpa}
                 onChange={handleChange}
-              >
-                <option value="student">Student</option>
-                <option value="admin">Admin</option>
-              </select>
+              />
             </div>
+          </div>
+        )}
 
-            {formData.role === "student" && (
-              <>
-                <div>
-                  <label htmlFor="branch" className="sr-only">Branch/Major</label>
-                  <input
-                    id="branch"
-                    name="branch"
-                    type="text"
-                    required={formData.role === "student"}
-                    className="appearance-none relative block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 placeholder-gray-500 text-gray-900 dark:text-white dark:bg-gray-700 rounded-md focus:outline-none focus:ring-teal-500 focus:border-teal-500 sm:text-sm"
-                    placeholder="Branch / Major (e.g., Computer Science)"
-                    value={formData.branch}
-                    onChange={handleChange}
-                  />
-                </div>
-                
-                <div>
-                  <label htmlFor="cgpa" className="sr-only">CGPA</label>
-                  <input
-                    id="cgpa"
-                    name="cgpa"
-                    type="number"
-                    step="0.01"
-                    min="0"
-                    max="10"
-                    required={formData.role === "student"}
-                    className="appearance-none relative block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 placeholder-gray-500 text-gray-900 dark:text-white dark:bg-gray-700 rounded-md focus:outline-none focus:ring-teal-500 focus:border-teal-500 sm:text-sm"
-                    placeholder="CGPA (out of 10.0)"
-                    value={formData.cgpa}
-                    onChange={handleChange}
-                  />
-                </div>
-              </>
-            )}
-          </div>
-
-          <div>
-            <button
-              type="submit"
-              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-teal-600 hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 transition-colors"
-            >
-              Sign up
-            </button>
-          </div>
-          
-          <div className="text-center text-sm text-gray-600 dark:text-gray-400">
-            Already have an account?{" "}
-            <Link to="/login" className="font-medium text-teal-600 hover:text-teal-500 transition-colors">
-              Sign in
-            </Link>
-          </div>
-        </form>
-      </div>
-    </div>
+        <button
+          type="submit"
+          disabled={submitting}
+          className="mt-2 flex w-full justify-center rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 disabled:opacity-60 transition-colors"
+        >
+          {submitting ? "Creating account..." : "Create Account"}
+        </button>
+      </form>
+    </AuthCardLayout>
   );
 }

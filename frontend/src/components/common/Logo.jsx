@@ -1,9 +1,12 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 
-function Logo({ className = '' }) {
+function Logo({ className = '', to }) {
+  const { user } = useAuth();
+  const target = to || (user ? '/dashboard' : '/');
+
   return (
-    <Link to="/dashboard" className={`flex items-center gap-2 ${className}`}>
+    <Link to={target} className={`flex items-center gap-2 ${className}`}>
       <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-teal-400 to-teal-600 shadow-md shadow-teal-500/20">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -25,6 +28,6 @@ function Logo({ className = '' }) {
       </span>
     </Link>
   );
-y6b }
+}
 
 export default Logo;
